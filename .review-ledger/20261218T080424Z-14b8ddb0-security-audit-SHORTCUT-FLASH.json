@@ -1,0 +1,28 @@
+{
+ "ts": "2026-12-18T08:04:24Z",
+ "skill": "security-audit",
+ "session": "14b8ddb0-02f6-49e6-b403-006ec464e1f5",
+ "verdict": "clean",
+ "findings_open": 0,
+ "report": "/tmp/claude-1000/s/205758856727/scratchpad/review-report.md",
+ "reason": "",
+ "fallback": false,
+ "repos": [
+  {
+   "repo": "SHORTCUT-FLASH",
+   "remote": "git@github.com:fschmutz/SHORTCUT-FLASH.git",
+   "from": "6e6d1ccc425b575596cc9cec35bb4b4bd2669025",
+   "to": "2397a9421dcabbc4c264d538407ceb4eea9fe251",
+   "commits": [
+    {
+     "sha": "4e3c4b7e12ce8c664b9e3e841357948d2a2a9707",
+     "patch_id": "cf6ecf06153d3837fec355d629790a541c0def7e"
+    },
+    {
+     "sha": "2397a9421dcabbc4c264d538407ceb4eea9fe251",
+     "patch_id": "8b4657ec9cdda3602ba9aa45ce7994b608271fe5"
+    }
+   ]
+  }
+ ]
+}
