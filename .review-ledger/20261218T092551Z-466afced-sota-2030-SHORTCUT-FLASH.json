@@ -1,0 +1,28 @@
+{
+ "ts": "2026-12-18T09:25:51Z",
+ "skill": "sota-2030",
+ "session": "466afced-ad74-4207-9299-902b53c48195",
+ "verdict": "fixed",
+ "findings_open": 0,
+ "report": "",
+ "reason": "wiki CI adoption: template files byte-identical; doc trigger/WIKI_SYNC nits fixed; template-level local-push path flagged upstream",
+ "fallback": false,
+ "repos": [
+  {
+   "repo": "SHORTCUT-FLASH",
+   "remote": "git@github.com:fschmutz/SHORTCUT-FLASH.git",
+   "from": "944e20344e56bb21fef0af0662c11209988b45a1",
+   "to": "149768d078dd575005215f23ba525eb7ac0138be",
+   "commits": [
+    {
+     "sha": "9f6855dbe6356f6948dc446f6324c9092ca3ca84",
+     "patch_id": "c39602a6823d0e62c881e030bb3d9a5d0140e150"
+    },
+    {
+     "sha": "149768d078dd575005215f23ba525eb7ac0138be",
+     "patch_id": "71473443565c47535da80cf6ebba84a7db6fa9b5"
+    }
+   ]
+  }
+ ]
+}
