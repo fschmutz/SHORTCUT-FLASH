@@ -12,8 +12,8 @@ js/keys.js        cartes OS + matcher keydown + detectHands
 js/fx.js          feu d’artifice
 js/i18n.js        FR / EN (chrome)
 sw.js             cache racc-v2
-wiki/             source → wiki GitHub via scripts/wiki-sync.sh
+wiki/             source → wiki GitHub (workflow wiki)
 test/             node --test
 ```
 
-Le wiki GitHub est un dépôt à part (`SHORTCUT-FLASH.wiki.git`). On édite `wiki/*.md` ici. Pas d’Action `wiki.yml` (pas de scope `workflow`) : lancer le script après la première page.
+Le wiki GitHub est un dépôt à part (`SHORTCUT-FLASH.wiki.git`). On édite `wiki/*.md` ici, jamais dans l’UI du wiki. La publication est faite uniquement par la CI : le workflow `.github/workflows/wiki.yml` lance `scripts/wiki-sync.sh` à chaque push sur la branche par défaut qui touche `wiki/`, `scripts/wiki-sync.sh` ou le workflow, ou à un lancement manuel du workflow dans Actions. Il ne tourne que si la variable de dépôt `WIKI_SYNC` vaut `true`. Personne ne pousse le wiki à la main.
