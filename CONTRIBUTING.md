@@ -6,7 +6,7 @@ PRs welcome. The quest must stay in the tab. Do not add analytics, CDNs, or a ba
 
 ```bash
 python3 -m http.server 8080
-node --test test/challenges.test.mjs
+node --test test/*.test.mjs
 ```
 
 ## Layout

@@ -69,7 +69,7 @@ python3 -m http.server 8080
 ```
 
 ```bash
-node --test test/challenges.test.mjs
+node --test test/*.test.mjs
 ```
 
 If the live page looks stale after a new push, tap **Reload latest version** in the footer (or hard-refresh). The service worker otherwise keeps an old build.
