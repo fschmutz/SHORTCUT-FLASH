@@ -1,6 +1,6 @@
 **Raccourcis Flash**
 
-[▶ Jouer / Play](https://fschmutz.github.io/shortcut-flash/)
+[▶ Jouer / Play](https://fschmutz.github.io/SHORTCUT-FLASH/)
 
 - [[Home]] — FR / EN
 - [[How it works]]
