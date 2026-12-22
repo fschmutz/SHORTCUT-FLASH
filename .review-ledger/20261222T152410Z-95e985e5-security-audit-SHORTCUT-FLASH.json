@@ -1,0 +1,24 @@
+{
+ "ts": "2026-12-22T15:24:10Z",
+ "skill": "security-audit",
+ "session": "95e985e5-248e-46f7-8d6b-e9ca62fa1e6c",
+ "verdict": "clean",
+ "findings_open": 0,
+ "report": "wiki-sync.sh and wiki.yml byte-identical to GITHUB-TEMPLATE 9354d95; template records 20261218T134651Z-53d44178, 20261218T142021Z-53d44178, 20261218T142022Z-53d44178 cover c1ae94f to 1cf79ad",
+ "reason": "",
+ "fallback": false,
+ "repos": [
+  {
+   "repo": "SHORTCUT-FLASH",
+   "remote": "git@github.com:fschmutz/SHORTCUT-FLASH.git",
+   "from": "c6a6526dd3010e1f72b421c9b579433481e4e088",
+   "to": "25e20cc032fed8f91fb24f088ca8d6d75a49ea83",
+   "commits": [
+    {
+     "sha": "25e20cc032fed8f91fb24f088ca8d6d75a49ea83",
+     "patch_id": "b60f13b6776604fd69314f61a508c9a6e887b7b4"
+    }
+   ]
+  }
+ ]
+}
