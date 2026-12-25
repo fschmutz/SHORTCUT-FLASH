@@ -1,0 +1,154 @@
+name: ci
+
+# The one gate. Every job below fans into `ci-gate`: add a job here, add it to
+# `ci-gate.needs`. A branch ruleset should require `ci-gate` and `attribution
+# guard` (its own workflow); none is set today.
+#
+# What it checks: the .pre-commit-config.yaml hooks on every file (hygiene, and
+# workflow syntax through actionlint), every action pinned to a full commit SHA,
+# gitleaks on the whole tree, every script parses, `node --test test/*.test.mjs`
+# (no dependencies, no build), and the attribution guard's suite.
+#
+# Three hooks only work at commit time, on what is being staged or merged:
+# gitleaks (the `secrets` job covers it here), check-added-large-files and
+# check-merge-conflict.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pinned:
+    name: pinned actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A tag is mutable: `v7` moves, and a compromised release moves it onto
+      # the runner holding this repository's token.
+      # One accepted form (AGENTS.md, section 10). Any other way to write a
+      # `uses` fails: a line this step cannot read must not pass as pinned.
+      - name: Every action is pinned to a full commit SHA
+        run: |
+          set -euo pipefail
+          any='^[[:space:]]*([^#[:space:]].*)?(^|[[:space:]{,"'\''])uses(["'\''][[:space:]]*:|[[:space:]]*:([[:space:]]|$))'
+          pinned='^[[:space:]]*(-[[:space:]]+)?uses:[[:space:]]+(\./[^[:space:]]+|[^[:space:]@]+@[0-9a-f]{40}[[:space:]]+#[[:space:]]*v[0-9][^[:space:]]*)[[:space:]]*$'
+          seen=0
+          bad=0
+          while IFS=: read -r file lineno content; do
+            seen=$((seen + 1))
+            if ! [[ "${content}" =~ ${pinned} ]]; then
+              echo "::error file=${file},line=${lineno}::not pinned as OWNER/REPO@FULL-SHA # vX.Y.Z, see AGENTS.md, section 10: ${content}"
+              bad=1
+            fi
+          done < <(grep -rnE "${any}" .github/workflows/)
+          echo "${seen} action reference(s) read"
+          [ "${seen}" -gt 0 ] || { echo "::error::no action reference found: this check read nothing"; bad=1; }
+          exit "${bad}"
+
+  pre-commit:
+    name: pre-commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+      - name: The pre-commit hooks
+        env:
+          PRE_COMMIT_VERSION: "4.7.0"
+        run: pipx run --spec "pre-commit==${PRE_COMMIT_VERSION}" pre-commit run --all-files --show-diff-on-failure
+
+  # The gitleaks hook reads staged changes only, and a CI checkout has none, so
+  # the pre-commit job alone would never look at a committed secret.
+  secrets:
+    name: secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: No secret in the tree
+        # Same version as the hook in .pre-commit-config.yaml. Bump both lines
+        # together from the release's checksums.txt.
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+          GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        run: |
+          set -euo pipefail
+          tgz="${RUNNER_TEMP}/gitleaks.tar.gz"
+          curl -sSfLo "${tgz}" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  ${tgz}" | sha256sum -c -
+          tar -xzf "${tgz}" -C "${RUNNER_TEMP}" gitleaks
+          "${RUNNER_TEMP}/gitleaks" dir --config .github/gitleaks.toml --redact --verbose .
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      # The suites never load js/app.js, js/fx.js or sw.js, so a syntax error
+      # there would pass them and break the live page. sw.js is registered as a
+      # classic worker: node would read it as a module (package.json) and accept
+      # an `import` the browser refuses.
+      - name: Every script parses
+        run: |
+          set -euo pipefail
+          bad=0
+          for file in js/*.js scripts/*.mjs; do
+            node --check "${file}" || { echo "::error file=${file}::does not parse"; bad=1; }
+          done
+          node --check --input-type=commonjs - <sw.js || { echo "::error file=sw.js::does not parse as a classic script"; bad=1; }
+          while IFS= read -r file; do
+            bash -n "${file}" || { echo "::error file=${file}::does not parse"; bad=1; }
+            if [ "$(head -c2 "${file}")" = '#!' ] && [ ! -x "${file}" ]; then
+              echo "::error file=${file}::not executable, run: git update-index --chmod=+x ${file}"
+              bad=1
+            fi
+          done < <(git ls-files -- 'scripts/*.sh')
+          exit "${bad}"
+      - run: node --test test/*.test.mjs
+      # The owner pushes straight to main, and attribution-guard.yml runs on pull
+      # requests only: without this step a change to the guard lands untested.
+      - name: The attribution guard holds against its fixtures
+        run: ./scripts/tests/attribution-guard-test.sh
+
+  ci-gate:
+    name: ci-gate
+    if: ${{ always() }}
+    needs: [pinned, pre-commit, secrets, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job above passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          set -euo pipefail
+          echo "results: ${RESULTS}"
+          for result in ${RESULTS}; do
+            [ "${result}" = "success" ] || { echo "::error::a gated job ended ${result}"; exit 1; }
+          done
