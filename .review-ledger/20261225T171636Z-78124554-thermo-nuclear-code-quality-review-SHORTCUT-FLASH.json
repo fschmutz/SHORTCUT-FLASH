@@ -1,0 +1,40 @@
+{
+ "ts": "2026-12-25T17:16:36Z",
+ "skill": "thermo-nuclear-code-quality-review",
+ "session": "78124554-f3ab-4f0f-b0bf-c2976400c84e",
+ "verdict": "fixed",
+ "findings_open": 0,
+ "report": "Fixed in range: M1 M2 L1-L7 L9 L10. Declared, not fixed: D1, two imprecise comment lines in .pre-commit-config.yaml, held for its next trusted change; L8, CODEOWNERS paths kept as the template's shape. Predating the range, reported to the owner: M3, no test ties version.json, APP_VERSION and CACHE",
+ "reason": "",
+ "fallback": false,
+ "repos": [
+  {
+   "repo": "SHORTCUT-FLASH",
+   "remote": "git@github.com:fschmutz/SHORTCUT-FLASH.git",
+   "from": "c450d317daf2331c1ca53762a7b1b15aaba019b4",
+   "to": "835aa200f32f16f12ccfe1105051736446129ea4",
+   "commits": [
+    {
+     "sha": "362397993a59cca794b2135aa66be2f5db1e55d5",
+     "patch_id": "59d6868b4a717daa5dc0d4cadffba45afa672c4a"
+    },
+    {
+     "sha": "f1abc7f24871eb0c833cc4a31d260005c682481d",
+     "patch_id": "240d4d51e7240f9e7fd96871f26229aeaa4e780b"
+    },
+    {
+     "sha": "0ff9442040ffe1386e9194045a0754820b0bf68d",
+     "patch_id": "317627afe7ea7a55a653d4dab18b8499edeac5a3"
+    },
+    {
+     "sha": "e3cf46723c796ac5027295fe99ae28f5406d13e9",
+     "patch_id": "aebe5aeaa66375af3bc9eb44dd9ea410e689d4c7"
+    },
+    {
+     "sha": "835aa200f32f16f12ccfe1105051736446129ea4",
+     "patch_id": "5aeaa8ccf83d11d1564ca277343a861ab6ba1dc4"
+    }
+   ]
+  }
+ ]
+}
