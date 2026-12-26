@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STORAGE_KEY, SAVED_FIELDS, readSaved, writeSaved } from '../js/store.js';
+import { readFileSync } from 'node:fs';
 import { trackedTextFiles } from './tracked-files.mjs';
 
 const TYPED = 'Zorblax';
@@ -25,7 +26,8 @@ function fakeStorage(entries = {}) {
     map,
     writes: 0,
     getItem(k) { return map.has(k) ? map.get(k) : null; },
-    setItem(k, v) { this.writes += 1; map.set(k, String(v)); }
+    setItem(k, v) { this.writes += 1; map.set(k, String(v)); },
+    removeItem(k) { map.delete(k); }
   };
 }
 
@@ -54,16 +56,34 @@ test('reading an earlier visit erases its name and keeps the progress', () => {
   assert.equal(store.writes, 1, 'nothing left to erase, nothing rewritten');
 });
 
+test('the entry of the first build, under its former key, is erased', () => {
+  const former = JSON.stringify({ name: TYPED, beaten: { copy: 3 } });
+  const alone = fakeStorage({ 'raccourcis-flash': former });
+  assert.equal(readSaved(alone), null);
+  assert.deepEqual([...alone.map.keys()], []);
+  const both = fakeStorage({ 'raccourcis-flash': former, 'shortcut-flash': JSON.stringify(PROGRESS) });
+  assert.deepEqual(readSaved(both), PROGRESS);
+  assert.deepEqual([...both.map.keys()], ['shortcut-flash']);
+});
+
 test('a first visit, a broken entry and a blocked storage are not errors', () => {
   assert.equal(readSaved(fakeStorage()), null);
   assert.equal(readSaved(fakeStorage({ 'shortcut-flash': '{oops' })), null);
   assert.equal(readSaved(fakeStorage({ 'shortcut-flash': '"text"' })), null);
   const blocked = {
     getItem() { throw new Error('blocked'); },
-    setItem() { throw new Error('blocked'); }
+    setItem() { throw new Error('blocked'); },
+    removeItem() { throw new Error('blocked'); }
   };
   assert.equal(readSaved(blocked), null);
   assert.doesNotThrow(() => writeSaved(PROGRESS, blocked));
+});
+
+test('js/store.js reaches the storage once and writes in one place', () => {
+  const code = readFileSync(new URL('../js/store.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const lines = (re) => code.split('\n').filter((l) => re.test(l)).map((l) => l.trim());
+  assert.deepEqual(lines(/localStorage/), ['const device = (storage) => storage ?? localStorage;']);
+  assert.deepEqual(lines(/setItem/), ['device(storage).setItem(STORAGE_KEY, JSON.stringify(onlySavedFields(data)));']);
 });
 
 /** Where a page can leave something behind, and the one shipped file allowed to use each. */

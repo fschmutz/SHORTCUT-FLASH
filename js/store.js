@@ -4,11 +4,15 @@
  * field starts empty on every visit.
  */
 export const STORAGE_KEY = 'shortcut-flash';
+/** The first build's key. Nothing has read it since; its entry holds a name. */
+const FORMER_KEY = 'raccourcis-flash';
 
 /** Every field that may be written. Anything else is dropped. */
 export const SAVED_FIELDS = [
   'lang', 'os', 'hands', 'handsForced', 'keyboardSeen', 'mode', 'beaten', 'boss', 'lastCopy'
 ];
+
+const device = (storage) => storage ?? localStorage;
 
 function onlySavedFields(data) {
   return Object.fromEntries(SAVED_FIELDS.filter((f) => f in data).map((f) => [f, data[f]]));
@@ -16,7 +20,7 @@ function onlySavedFields(data) {
 
 export function writeSaved(data, storage) {
   try {
-    (storage ?? localStorage).setItem(STORAGE_KEY, JSON.stringify(onlySavedFields(data)));
+    device(storage).setItem(STORAGE_KEY, JSON.stringify(onlySavedFields(data)));
   } catch { /* quota, or storage blocked */ }
 }
 
@@ -26,7 +30,8 @@ export function writeSaved(data, storage) {
  */
 export function readSaved(storage) {
   try {
-    const area = storage ?? localStorage;
+    const area = device(storage);
+    area.removeItem(FORMER_KEY);
     const data = JSON.parse(area.getItem(STORAGE_KEY) || 'null');
     if (!data || typeof data !== 'object') return null;
     const saved = onlySavedFields(data);

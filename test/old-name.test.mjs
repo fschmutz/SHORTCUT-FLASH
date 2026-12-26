@@ -1,6 +1,6 @@
-// Early versions carried a real child's first name as the default player. It
-// must never come back. The name is not written here either: this suite knows
-// its length and its SHA-256 (lower case), and reports a place, never the text.
+// Early versions had a default player name. It must not come back. It is not
+// written here either: this suite knows its length and its SHA-256 (lower
+// case), and reports a place, never the text.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

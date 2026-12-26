@@ -171,6 +171,12 @@ export const STR = {
   }
 };
 
+/** What the game calls the player: the typed name, or a word that fits anyone. */
+export function playerName(typed, lang) {
+  const n = String(typed || '').trim();
+  return n === '' ? (STR[lang] || STR.fr).champ : n.charAt(0).toUpperCase() + n.slice(1);
+}
+
 export function t(lang, path) {
   const pack = STR[lang] || STR.fr;
   const parts = path.split('.');

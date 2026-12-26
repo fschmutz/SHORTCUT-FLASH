@@ -23,7 +23,7 @@ import {
   MODES
 } from '../js/challenges.js';
 import { MISSIONS, regularMissions, bossPoolCovers } from '../js/missions.js';
-import { STR } from '../js/i18n.js';
+import { STR, playerName } from '../js/i18n.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -387,7 +387,14 @@ test('the welcome line reads well with and without a name', () => {
   assert.equal(STR.en.tagline(''), 'One quest. Several missions. A boss. Your turn.');
   assert.equal(STR.fr.tagline('Player'), 'Une quête. Des missions. Un boss. À toi, Player.');
   assert.equal(STR.en.tagline('Player'), 'One quest. Several missions. A boss. Your turn, Player.');
-  for (const lang of ['fr', 'en']) assert.ok(STR[lang].champ, lang + ' has no word for a player without a name');
+});
+
+test('a player who types nothing still gets a word, a typed name is kept', () => {
+  for (const lang of ['fr', 'en']) {
+    for (const nothing of ['', '   ', undefined]) assert.equal(playerName(nothing, lang), 'Champion');
+    assert.equal(playerName(' zorblax ', lang), 'Zorblax');
+    assert.equal(playerName('élo', lang), 'Élo');
+  }
 });
 
 test('the page starts with an empty name field and the line that goes with it', () => {
@@ -396,4 +403,8 @@ test('the page starts with an empty name field and the line that goes with it', 
   assert.equal(/\svalue=/.test(field), false, field);
   assert.ok(field.includes(`placeholder="${STR.fr.namePh}"`), field);
   assert.ok(page.includes(`<p id="tagline">${STR.fr.tagline('')}</p>`));
+  /* app.js needs a DOM, so its two lines are read, not run. */
+  const app = readFileSync(join(root, 'js/app.js'), 'utf8');
+  assert.ok(app.includes("let player = { name: '' };"), 'app.js starts with a name');
+  assert.deepEqual(app.match(/player\.name = .*/g), ["player.name = playerName($('pname').value, lang);"]);
 });

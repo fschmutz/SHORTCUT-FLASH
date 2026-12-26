@@ -6,7 +6,7 @@ The name field starts empty: type a first name, or leave it and play. The welcom
 
 ## 2026.12.26.1
 
-The player's first name is never written on the device any more, and the one an earlier version stored is erased at the next visit. Language, computer, hands, mode, stars and the crown stay. Cache `racc-v4`.
+The player's first name is never written on the device any more, and the one an earlier version stored is erased as soon as this version loads. An update no longer picks up old files from the browser's own cache. Language, computer, hands, mode, stars and the crown stay. Cache `racc-v4`.
 
 ## 2026.09.08.1
 

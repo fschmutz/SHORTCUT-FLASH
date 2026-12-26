@@ -1,5 +1,5 @@
 import { APP_VERSION } from './version.js';
-import { STR } from './i18n.js';
+import { STR, playerName } from './i18n.js';
 import { createFX } from './fx.js';
 import { MISSIONS, missionById } from './missions.js';
 import { generateMissionChallenges, generateBossGauntlet } from './challenges.js';
@@ -761,8 +761,7 @@ $('modePick').addEventListener('click', (e) => {
   setMode(b.dataset.mode);
 });
 $('toMap').addEventListener('click', () => {
-  const n = $('pname').value.trim();
-  player.name = n === '' ? S().champ : n.charAt(0).toUpperCase() + n.slice(1);
+  player.name = playerName($('pname').value, lang);
   save();
   applyI18n();
   paintMap();
@@ -823,6 +822,8 @@ restorePlayerUI();
 applyI18n();
 show('who');
 checkVersion();
+/* A tab still open on an earlier version writes the name again: erase it at once. */
+window.addEventListener('storage', () => readSaved());
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
 }
