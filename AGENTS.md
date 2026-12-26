@@ -143,8 +143,8 @@ How it works is in [`wiki/Architecture.md`](wiki/Architecture.md); its rules are
 - **The quest stays in the tab.** No analytics, no cookies, no CDN, no backend,
   no third-party request at runtime. Fonts are self-hosted in `fonts/`, and the
   Content-Security-Policy in `index.html` stays `default-src 'self'`. Language, OS,
-  hands (phone or keyboard), mode and progress go to `localStorage` through
-  `js/store.js`, and nowhere else.
+  hands (phone or keyboard), mode, the last copy word and progress go to
+  `localStorage` through `js/store.js`, and nowhere else.
 - **The player's name never stays on the device.** It lives in the page until
   the tab closes: no storage, no cookie. `test/storage.test.mjs` names every
   field that may be saved and fails on any other.
@@ -187,7 +187,7 @@ How it works is in [`wiki/Architecture.md`](wiki/Architecture.md); its rules are
 | `sw.js`              | Service worker, precaches the app shell                               |
 | `css/`, `fonts/`     | Arcade styles and the self-hosted woff2 fonts (OFL)                   |
 | `assets/`            | Icons and README images                                               |
-| `test/`              | `node --test` suites: keys, generators, storage, URLs; no browser     |
+| `test/`              | `node --test` suites: keys, generators, storage, offline; no browser  |
 | `scripts/`           | `play-20.mjs` simulation, the wiki sync, the attribution guard        |
 | `wiki/`              | Source of the GitHub wiki, published by the `wiki` workflow           |
 | `.github/workflows/` | `ci.yml` (the gate), `attribution-guard.yml`, `wiki.yml`              |
