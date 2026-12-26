@@ -11,8 +11,9 @@ js/missions.js    12 missions + pools
 js/challenges.js  générateurs (node --test)
 js/keys.js        cartes OS + matcher keydown + detectHands
 js/fx.js          feu d’artifice
+js/reload.js      bouton « recharger » : dernière version, via le service worker
 js/i18n.js        FR / EN (chrome)
-sw.js             cache hors ligne, version dans CACHE
+sw.js             cache hors ligne racc-<version>, n’efface que les racc-*
 wiki/             source → wiki GitHub (workflow wiki)
 test/             node --test
 ```

@@ -7,6 +7,7 @@ import {
   detectOS, fillOs, matchKeydown, MOD, detectHands, isRealKeyboardEvent
 } from './keys.js';
 import { readSaved, writeSaved } from './store.js';
+import { reloadLatest } from './reload.js';
 
 const $ = (id) => document.getElementById(id);
 const BOSS_SECS = 90;
@@ -794,16 +795,8 @@ $('mute').addEventListener('click', function () {
   if (!muted) { unlockAudio(); sGood(); }
 });
 
-function hardReload() {
-  const go = () => location.reload();
-  if (!navigator.serviceWorker) return go();
-  navigator.serviceWorker.getRegistrations()
-    .then((rs) => Promise.all(rs.map((r) => r.unregister())))
-    .then(go)
-    .catch(go);
-}
-$('reloadBtn').addEventListener('click', hardReload);
-$('reloadLatest').addEventListener('click', hardReload);
+$('reloadBtn').addEventListener('click', () => reloadLatest());
+$('reloadLatest').addEventListener('click', () => reloadLatest());
 
 async function checkVersion() {
   try {

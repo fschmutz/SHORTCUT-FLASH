@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.26.3
+
+An update of this game no longer empties the offline copy of the other games on the same site: only its own old caches are deleted. "Reload latest version" loads the new build at once, leaves the other games alone, and with no network opens the stored game again. The cache is now named after the version.
+
 ## 2026.12.26.2
 
 The name field starts empty: type a first name, or leave it and play. The welcome line reads well either way. Cache `racc-v5`.

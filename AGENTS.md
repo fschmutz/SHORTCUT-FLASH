@@ -182,6 +182,7 @@ How it works is in [`wiki/Architecture.md`](wiki/Architecture.md); its rules are
 | `js/app.js`          | Campaign, drawn keyboard                                              |
 | `js/store.js`        | The saved fields; the only file that touches `localStorage`           |
 | `js/fx.js`           | Canvas fireworks, stars, crown                                        |
+| `js/reload.js`       | The reload button; never unregisters a service worker                 |
 | `js/i18n.js`         | French and English interface strings                                  |
 | `js/version.js`      | `APP_VERSION`, bumped with `sw.js` and `version.json`                 |
 | `sw.js`              | Service worker, precaches the app shell                               |
