@@ -5,13 +5,14 @@ Static GitHub Pages depuis la **racine** (pas `docs/`). L’URL du jeu est `/`. 
 ```
 index.html        écrans, CSP
 css/              borne arcade (indigo / lime / banana)
-js/app.js         campagne, clavier, localStorage
+js/app.js         campagne, clavier
+js/store.js       ce qui reste sur l’appareil (localStorage), jamais le prénom
 js/missions.js    12 missions + pools
 js/challenges.js  générateurs (node --test)
 js/keys.js        cartes OS + matcher keydown + detectHands
 js/fx.js          feu d’artifice
 js/i18n.js        FR / EN (chrome)
-sw.js             cache racc-v2
+sw.js             cache hors ligne, version dans CACHE
 wiki/             source → wiki GitHub (workflow wiki)
 test/             node --test
 ```

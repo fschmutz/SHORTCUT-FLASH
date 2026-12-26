@@ -2,7 +2,7 @@
 
 ### La page a l’air vieille / The live page looks old
 
-**Recharger la dernière version** dans le pied de page (ou un hard-refresh). Ça vire le service worker `racc-v2`.
+**Recharger la dernière version** dans le pied de page (ou un hard-refresh). Ça vire le service worker.
 
 ### Pas de son sur iPad / No sound on iPad
 
