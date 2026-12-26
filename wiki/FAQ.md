@@ -2,7 +2,7 @@
 
 **C’est pour l’école ? / For school?** Arcade familiale, expliquée comme à 12 ans. Pas un programme, pas une note. / A family arcade, explained like you are 12. Not a curriculum.
 
-**Pourquoi un prénom ? / Why a first name?** Prénom par défaut. Change-le ; le dernier joueur reste sur cet appareil. / Default first name. Change it; the last player is remembered on this device.
+**Pourquoi un prénom ? / Why a first name?** Prénom par défaut. Change-le ; il n’est jamais gardé sur l’appareil. / Default first name. Change it; it is never kept on the device.
 
 **Classement ? / Leaderboard?** Non. La progression reste dans le navigateur. Pas de serveur. / No. Progress stays in the browser. No backend.
 

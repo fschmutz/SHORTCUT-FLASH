@@ -23,9 +23,9 @@ Borne d’arcade. Prénom Alex, Windows / Mac / Linux, téléphone ou vrai clavi
 
 Arcade cabinet. First name Alex, Windows / Mac / Linux, phone or real keyboard (we detect, you override). Linear campaign, four shuffled challenges, a timed boss. On a phone you tap the keys on the screen. Nothing is uploaded.
 
-Le français est la langue par défaut (et si `navigator.language` commence par `fr`). L’anglais s’allume si le navigateur est en `en`, et c’est un bouton. Seuls la langue, le joueur, l’OS et les missions battues vont dans `localStorage`.
+Le français est la langue par défaut (et si `navigator.language` commence par `fr`). L’anglais s’allume si le navigateur est en `en`, et c’est un bouton. Seuls la langue, l’OS, les réglages et les missions battues vont dans `localStorage`, jamais le prénom.
 
-French is the default (and if `navigator.language` starts with `fr`). English turns on if the browser is `en`, and it is a toggle. Only language, player, OS, and beaten missions go to `localStorage`.
+French is the default (and if `navigator.language` starts with `fr`). English turns on if the browser is `en`, and it is a toggle. Only language, OS, settings, and beaten missions go to `localStorage`, never the name.
 
 ## Why this one
 

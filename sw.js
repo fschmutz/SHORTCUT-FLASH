@@ -1,4 +1,4 @@
-const CACHE = 'racc-v3';
+const CACHE = 'racc-v4';
 const SHELL = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const SHELL = [
   './js/missions.js',
   './js/challenges.js',
   './js/keys.js',
+  './js/store.js',
   './js/fx.js',
   './js/i18n.js',
   './js/version.js',

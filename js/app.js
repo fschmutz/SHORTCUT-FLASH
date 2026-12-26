@@ -6,9 +6,9 @@ import { generateMissionChallenges, generateBossGauntlet } from './challenges.js
 import {
   detectOS, fillOs, matchKeydown, MOD, detectHands, isRealKeyboardEvent
 } from './keys.js';
+import { readSaved, writeSaved } from './store.js';
 
 const $ = (id) => document.getElementById(id);
-const LS = 'shortcut-flash';
 const BOSS_SECS = 90;
 
 let lang = 'fr';
@@ -25,10 +25,6 @@ let lastCopy = null;
 function S() { return STR[lang] || STR.fr; }
 
 function detectLang() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(LS) || 'null');
-    if (saved?.lang === 'en' || saved?.lang === 'fr') return saved.lang;
-  } catch { /* ignore */ }
   const nav = (navigator.language || 'fr').toLowerCase();
   if (nav.startsWith('en')) return 'en';
   return 'fr';
@@ -52,31 +48,24 @@ function detectHandsNow() {
 }
 
 function loadPersisted() {
-  try {
-    const s = JSON.parse(localStorage.getItem(LS) || 'null');
-    if (!s || typeof s !== 'object') return;
-    if (typeof s.name === 'string' && s.name.trim()) player.name = s.name.trim().slice(0, 14);
-    if (s.os === 'win' || s.os === 'mac' || s.os === 'linux') os = s.os;
-    if (s.lang === 'en' || s.lang === 'fr') lang = s.lang;
-    if (s.beaten && typeof s.beaten === 'object') beaten = s.beaten;
-    bossClear = !!s.boss;
-    if (typeof s.lastCopy === 'string') lastCopy = s.lastCopy;
-    keyboardSeen = !!s.keyboardSeen;
-    handsForced = !!s.handsForced;
-    if (s.hands === 'touch' || s.hands === 'keyboard') {
-      if (handsForced) hands = s.hands;
-    }
-    if (s.mode === 'typing' || s.mode === 'mix') mode = s.mode;
-  } catch { /* keep defaults */ }
+  const s = readSaved();
+  if (!s) return;
+  if (s.os === 'win' || s.os === 'mac' || s.os === 'linux') os = s.os;
+  if (s.lang === 'en' || s.lang === 'fr') lang = s.lang;
+  if (s.beaten && typeof s.beaten === 'object') beaten = s.beaten;
+  bossClear = !!s.boss;
+  if (typeof s.lastCopy === 'string') lastCopy = s.lastCopy;
+  keyboardSeen = !!s.keyboardSeen;
+  handsForced = !!s.handsForced;
+  if (handsForced && (s.hands === 'touch' || s.hands === 'keyboard')) hands = s.hands;
+  if (s.mode === 'typing' || s.mode === 'mix') mode = s.mode;
 }
 
 function save() {
-  try {
-    localStorage.setItem(LS, JSON.stringify({
-      name: player.name, os, lang, hands, mode, handsForced, keyboardSeen,
-      beaten, boss: bossClear, lastCopy
-    }));
-  } catch { /* quota */ }
+  writeSaved({
+    os, lang, hands, mode, handsForced, keyboardSeen,
+    beaten, boss: bossClear, lastCopy
+  });
 }
 
 function isBeaten(id) {

@@ -26,7 +26,7 @@ Une quête linéaire. Mission 2 reste fermée tant que la 1 n’est pas clear. C
 
 **Son et feu d’artifice.** Bips Web Audio (débloqués au premier tap, iOS). Canvas indigo / lime / banana. `prefers-reduced-motion` coupe les particules.
 
-**Sauvegarde.** Un seul `localStorage` : prénom, OS, mains (téléphone ou clavier), mode (mélange ou que des touches), langue, missions battues, étoiles.
+**Sauvegarde.** Un seul `localStorage` : OS, mains (téléphone ou clavier), mode (mélange ou que des touches), langue, missions battues, étoiles, dernier mot copié. Pas le prénom.
 
 ### English
 
@@ -48,4 +48,4 @@ A linear quest. Mission 2 stays locked until 1 is clear. Each mission: copy as i
 
 **Sound and fireworks.** Web Audio beeps (unlocked on first tap, iOS). Canvas indigo / lime / banana. `prefers-reduced-motion` skips particles.
 
-**Save.** One `localStorage` key: name, OS, hands (phone or keyboard), mode (mixed or keys only), language, beaten missions, stars.
+**Save.** One `localStorage` key: OS, hands (phone or keyboard), mode (mixed or keys only), language, beaten missions, stars, last copy word. Not the name.

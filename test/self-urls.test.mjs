@@ -5,12 +5,8 @@
 // the scan below covers every tracked file, this one included.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { trackedTextFiles } from './tracked-files.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'SHORTCUT-FLASH';
 const HOSTS = [
   'fschmutz\\.github\\.io/',
@@ -24,15 +20,6 @@ const SELF_URL = new RegExp(`(?:${HOSTS})(${REPO.replace(/[-.]/g, '\\$&')})(?![A
 
 export function wrongCaseSelfUrls(text) {
   return [...text.matchAll(SELF_URL)].filter((m) => m[1] !== REPO).map((m) => m[0]);
-}
-
-function trackedTextFiles() {
-  const out = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' });
-  return out
-    .split('\0')
-    .filter((f) => f && existsSync(join(ROOT, f)))
-    .map((f) => [f, readFileSync(join(ROOT, f))])
-    .filter(([, buf]) => !buf.includes(0));
 }
 
 const lower = REPO.toLowerCase();

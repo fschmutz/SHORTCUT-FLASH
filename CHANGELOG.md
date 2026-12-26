@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.26.1
+
+The player's first name is never written on the device any more, and the one an earlier version stored is erased at the next visit. Language, computer, hands, mode, stars and the crown stay. Cache `racc-v4`.
+
 ## 2026.09.08.1
 
 Real keys instead of a quiz show. On a real keyboard, mixed mode is now 3 presses out of 4. New "keys only" mode: no multiple choice at all — press the combo, tap the drawn keyboard when the OS steals it, or do the mouse gesture. Quiz answers are keyboard-driven (1–4, Enter, Backspace), AZERTY and numpad included. Ctrl+T / Ctrl+W / Ctrl+Tab are never asked as a real press: the browser refuses `preventDefault` and the tab would close. Cache `racc-v3`.
