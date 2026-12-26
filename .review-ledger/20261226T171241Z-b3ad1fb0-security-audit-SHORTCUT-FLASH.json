@@ -1,0 +1,37 @@
+{
+ "ts": "2026-12-26T17:12:41Z",
+ "skill": "security-audit",
+ "session": "b3ad1fb0-ace3-4d02-9657-27839a09fa43",
+ "reader": "author",
+ "verdict": "clean",
+ "findings_open": 0,
+ "report": "no new origin, secret, storage key, HTML sink or dependency; the worker deletes only caches with this game's prefix and still answers GET requests only",
+ "reason": "",
+ "fallback": false,
+ "repos": [
+  {
+   "repo": "SHORTCUT-FLASH",
+   "remote": "git@github.com:fschmutz/SHORTCUT-FLASH.git",
+   "from": "d78c6598b62dbc654378196dd5cbd80be3f2c168",
+   "to": "53b619da326c6c8aaf190eb620896fa6652cb3aa",
+   "commits": [
+    {
+     "sha": "d831ef566de2dcff0b88be4182e81c55a55dd7ab",
+     "patch_id": "c44f41f6447a792d553a848a599021cb27aef900"
+    },
+    {
+     "sha": "d3959caf1efe17e06f20ce2474dbdd32364de78b",
+     "patch_id": "e41666bbe51a0872e040ae174282648ec18949a1"
+    },
+    {
+     "sha": "5d375619ae33c4e1b1a4257cd4b061036a04c87b",
+     "patch_id": "79142fabc513914dd83de8ee6a7522435c191bbb"
+    },
+    {
+     "sha": "53b619da326c6c8aaf190eb620896fa6652cb3aa",
+     "patch_id": "2d525edb4e337b3cdf663f269d41cb0d9ef826ca"
+    }
+   ]
+  }
+ ]
+}
