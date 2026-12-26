@@ -403,7 +403,7 @@ test('the page starts with an empty name field and the line that goes with it', 
   assert.equal(/\svalue=/.test(field), false, field);
   assert.ok(field.includes(`placeholder="${STR.fr.namePh}"`), field);
   assert.ok(page.includes(`<p id="tagline">${STR.fr.tagline('')}</p>`));
-  /* app.js needs a DOM, so its two lines are read, not run. */
+  /* app.js needs a DOM, so these lines are read, not run. */
   const app = readFileSync(join(root, 'js/app.js'), 'utf8');
   assert.ok(app.includes("let player = { name: '' };"), 'app.js starts with a name');
   assert.deepEqual(app.match(/player\.name = .*/g), ["player.name = playerName($('pname').value, lang);"]);

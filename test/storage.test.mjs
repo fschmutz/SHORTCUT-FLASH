@@ -86,6 +86,12 @@ test('js/store.js reaches the storage once and writes in one place', () => {
   assert.deepEqual(lines(/setItem/), ['device(storage).setItem(STORAGE_KEY, JSON.stringify(onlySavedFields(data)));']);
 });
 
+test('js/app.js erases a name that a tab on an earlier version writes again', () => {
+  /* app.js needs a DOM, so the line is read, not run. */
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /^window\.addEventListener\('storage', \(\) => readSaved\(\)\);$/m);
+});
+
 /** Where a page can leave something behind, and the one shipped file allowed to use each. */
 const STORAGE_APIS = /\b(localStorage|sessionStorage|indexedDB|cookieStore|caches|getDirectory)\b|\bdocument\s*\.\s*(cookie)\b|\bwindow\s*\.\s*(name)\b/g;
 const ALLOWED = ['js/store.js: localStorage', 'sw.js: caches'];

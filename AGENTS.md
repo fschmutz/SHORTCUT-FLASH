@@ -187,7 +187,7 @@ How it works is in [`wiki/Architecture.md`](wiki/Architecture.md); its rules are
 | `sw.js`              | Service worker, precaches the app shell                               |
 | `css/`, `fonts/`     | Arcade styles and the self-hosted woff2 fonts (OFL)                   |
 | `assets/`            | Icons and README images                                               |
-| `test/`              | `node --test` suites: keys, generators, storage, offline; no browser  |
+| `test/`              | `node --test` suites, no browser: keys, storage, offline, self-URLs   |
 | `scripts/`           | `play-20.mjs` simulation, the wiki sync, the attribution guard        |
 | `wiki/`              | Source of the GitHub wiki, published by the `wiki` workflow           |
 | `.github/workflows/` | `ci.yml` (the gate), `attribution-guard.yml`, `wiki.yml`              |
