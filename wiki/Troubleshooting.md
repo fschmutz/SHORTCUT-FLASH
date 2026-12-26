@@ -2,7 +2,7 @@
 
 ### La page a l’air vieille / The live page looks old
 
-**Recharger la dernière version** dans le pied de page (ou un hard-refresh). Ça vire le service worker.
+**Recharger la dernière version** dans le pied de page (ou un hard-refresh). Le bouton va chercher la dernière version, la range pour jouer hors ligne et recharge la page. Sans réseau, le jeu enregistré se rouvre.
 
 ### Pas de son sur iPad / No sound on iPad
 
