@@ -29,7 +29,7 @@ export function mulberry32(seed) {
 
 /** Seed from Date.now() + name so two sessions differ. */
 export function seedFrom(name, now = Date.now()) {
-  const s = String(now) + String(name || 'Alex');
+  const s = String(now) + String(name || 'player');
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);

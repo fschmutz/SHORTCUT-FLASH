@@ -1,4 +1,4 @@
-const CACHE = 'racc-v4';
+const CACHE = 'racc-v5';
 const SHELL = [
   './',
   './index.html',

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.26.2
+
+The name field starts empty: type a first name, or leave it and play. The welcome line reads well either way. Cache `racc-v5`.
+
 ## 2026.12.26.1
 
 The player's first name is never written on the device any more, and the one an earlier version stored is erased at the next visit. Language, computer, hands, mode, stars and the crown stay. Cache `racc-v4`.

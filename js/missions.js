@@ -263,7 +263,7 @@ export const MISSIONS = [
         },
         tips: [
           { truth: true, fr: 'Un bon nom t’aide à retrouver le dessin demain.', en: 'A good name helps you find the drawing tomorrow.' },
-          { truth: false, fr: 'Tous les fichiers s’appellent automatiquement Alex.', en: 'Every file is automatically named Alex.' }
+          { truth: false, fr: 'Tous les fichiers s’appellent automatiquement « document ».', en: 'Every file is automatically named “document”.' }
         ]
       }
     ]

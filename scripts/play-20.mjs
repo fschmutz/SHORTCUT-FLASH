@@ -22,7 +22,7 @@ function play(ch, hands, mode) {
   return false;
 }
 
-const names = ['Alex', 'Léo', 'Mia', 'Noah', 'Zoé', 'Hugo', 'Inès', 'Jade', 'Louis', 'Nina'];
+const names = ['Player', 'Léo', 'Mia', 'Noah', 'Zoé', 'Hugo', 'Inès', 'Jade', 'Louis', 'Nina'];
 let pass = 0;
 for (let i = 0; i < 20; i++) {
   const name = names[i % names.length];

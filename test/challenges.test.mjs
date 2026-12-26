@@ -123,7 +123,7 @@ test('every regular mission has ≥4 challenge templates', () => {
   for (const m of regularMissions()) {
     assert.ok(m.facts.length >= 4, m.id + ' has ' + m.facts.length);
     assert.ok(counts[m.id] >= 4, m.id);
-    const ch = generateMissionChallenges(m.id, { os: 'win', lang: 'fr', now: 1, name: 'Alex' });
+    const ch = generateMissionChallenges(m.id, { os: 'win', lang: 'fr', now: 1, name: 'Player' });
     assert.equal(ch.length, 4, m.id + ' generated');
   }
 });
@@ -138,9 +138,9 @@ test('boss pool covers missions 1–11', () => {
   for (const id of ids) {
     assert.ok(covered.includes(id), 'boss pool missing ' + id);
   }
-  const gauntlet = generateBossGauntlet({ os: 'mac', lang: 'en', name: 'Alex', now: 99 });
+  const gauntlet = generateBossGauntlet({ os: 'mac', lang: 'en', name: 'Player', now: 99 });
   assert.equal(gauntlet.length, 10);
-  const gauntlet2 = generateBossGauntlet({ os: 'mac', lang: 'en', name: 'Alex', now: 100 });
+  const gauntlet2 = generateBossGauntlet({ os: 'mac', lang: 'en', name: 'Player', now: 100 });
   const same = gauntlet.every((c, i) => c.factId === gauntlet2[i].factId && c.type === gauntlet2[i].type);
   assert.equal(same, false, 'two boss seeds should differ');
 });
@@ -189,7 +189,7 @@ test('press challenges never use OS-eaten or browser-eaten combos', () => {
     for (const hands of ['keyboard', 'touch']) {
       for (const m of regularMissions()) {
         for (let n = 1; n <= 8; n++) {
-          const chs = generateMissionChallenges(m.id, { os: 'win', lang: 'fr', now: n, name: 'Alex', hands, mode });
+          const chs = generateMissionChallenges(m.id, { os: 'win', lang: 'fr', now: n, name: 'Player', hands, mode });
           for (const ch of chs) {
             if (ch.type === 'press') {
               assert.equal(isPressable(ch.comboId), true, m.id + ' ' + mode + ' ' + ch.comboId);
@@ -198,7 +198,7 @@ test('press challenges never use OS-eaten or browser-eaten combos', () => {
         }
       }
       for (let n = 1; n <= 12; n++) {
-        const g = generateBossGauntlet({ os: 'mac', lang: 'fr', name: 'Alex', now: n * 17, hands, mode });
+        const g = generateBossGauntlet({ os: 'mac', lang: 'fr', name: 'Player', now: n * 17, hands, mode });
         for (const ch of g) {
           if (ch.type === 'press') assert.equal(isPressable(ch.comboId), true, ch.comboId);
         }
@@ -210,7 +210,7 @@ test('press challenges never use OS-eaten or browser-eaten combos', () => {
 test('keyboard mix mode is press-first, not a quiz show', () => {
   let press = 0, total = 0;
   for (let n = 1; n <= 40; n++) {
-    const chs = generateMissionChallenges('copy', { os: 'win', lang: 'fr', now: n * 31, name: 'Alex', hands: 'keyboard' });
+    const chs = generateMissionChallenges('copy', { os: 'win', lang: 'fr', now: n * 31, name: 'Player', hands: 'keyboard' });
     for (const ch of chs) { total += 1; if (ch.type === 'press') press += 1; }
   }
   assert.equal(total, 160);
@@ -232,7 +232,7 @@ test('typing mode never asks a quiz when the fact can be done', () => {
   for (const hands of ['keyboard', 'touch']) {
     for (const m of regularMissions()) {
       for (let n = 1; n <= 10; n++) {
-        const chs = generateMissionChallenges(m.id, { os: 'win', lang: 'fr', now: n * 13, name: 'Alex', hands, mode: 'typing' });
+        const chs = generateMissionChallenges(m.id, { os: 'win', lang: 'fr', now: n * 13, name: 'Player', hands, mode: 'typing' });
         assert.equal(chs.length, 4, m.id);
         for (const ch of chs) {
           assert.ok(DO_TYPES.includes(ch.type), m.id + ' ' + hands + ' got ' + ch.type);
@@ -250,7 +250,7 @@ test('typing mode never asks a quiz when the fact can be done', () => {
 test('typing mode on a real keyboard prefers real presses over on-screen keys', () => {
   let press = 0, keys = 0, mouse = 0;
   for (let n = 1; n <= 20; n++) {
-    const g = generateBossGauntlet({ os: 'win', lang: 'fr', name: 'Alex', now: n * 101, hands: 'keyboard', mode: 'typing' });
+    const g = generateBossGauntlet({ os: 'win', lang: 'fr', name: 'Player', now: n * 101, hands: 'keyboard', mode: 'typing' });
     for (const ch of g) {
       if (ch.type === 'press') press += 1;
       else if (ch.type === 'keys') keys += 1;
@@ -260,7 +260,7 @@ test('typing mode on a real keyboard prefers real presses over on-screen keys', 
   assert.ok(press > keys, `press ${press} should beat on-screen keys ${keys}`);
   assert.ok(mouse > 0, 'mouse gestures still show up');
   /* touch cannot press: it taps the on-screen keyboard instead */
-  const touch = generateBossGauntlet({ os: 'win', lang: 'fr', name: 'Alex', now: 5, hands: 'touch', mode: 'typing' });
+  const touch = generateBossGauntlet({ os: 'win', lang: 'fr', name: 'Player', now: 5, hands: 'touch', mode: 'typing' });
   for (const ch of touch) assert.notEqual(ch.type, 'press');
 });
 
@@ -276,8 +276,8 @@ test('copy words never repeat twice in a row', () => {
 });
 
 test('seedFrom(name, now) changes when the clock moves', () => {
-  assert.notEqual(seedFrom('Alex', 1), seedFrom('Alex', 2));
-  assert.notEqual(seedFrom('Alex', 10), seedFrom('Léo', 10));
+  assert.notEqual(seedFrom('Player', 1), seedFrom('Player', 2));
+  assert.notEqual(seedFrom('Player', 10), seedFrom('Léo', 10));
 });
 
 test('MISSIONS linear order is 12 long with a boss last', () => {
@@ -336,17 +336,17 @@ test('touch hands never emit press; keyboard can', () => {
   assert.ok(keyboardPress >= 8, 'keyboard should still get press challenges: ' + keyboardPress);
 
   for (let n = 1; n <= 12; n++) {
-    const touchQ = generateMissionChallenges('copy', { os: 'win', lang: 'fr', now: n, name: 'Alex', hands: 'touch' });
+    const touchQ = generateMissionChallenges('copy', { os: 'win', lang: 'fr', now: n, name: 'Player', hands: 'touch' });
     for (const ch of touchQ) assert.notEqual(ch.type, 'press', 'mission1 touch press');
     const bossT = generateBossGauntlet({ os: 'mac', lang: 'en', name: 'Mia', now: n * 11, hands: 'touch' });
     for (const ch of bossT) assert.notEqual(ch.type, 'press', 'boss touch press');
-    const kbQ = generateMissionChallenges('copy', { os: 'win', lang: 'fr', now: n, name: 'Alex', hands: 'keyboard' });
+    const kbQ = generateMissionChallenges('copy', { os: 'win', lang: 'fr', now: n, name: 'Player', hands: 'keyboard' });
     for (const ch of kbQ) assert.ok(KEYBOARD_TYPES.includes(ch.type), ch.type);
   }
 });
 
 test('20 seeded playthroughs of mission 1 + boss', () => {
-  const names = ['Alex', 'Léo', 'Mia', 'Noah', 'Zoé', 'Hugo', 'Inès', 'Jade', 'Louis', 'Nina'];
+  const names = ['Player', 'Léo', 'Mia', 'Noah', 'Zoé', 'Hugo', 'Inès', 'Jade', 'Louis', 'Nina'];
   let pass = 0;
   for (let i = 0; i < 20; i++) {
     const name = names[i % names.length];
@@ -380,4 +380,20 @@ test('20 seeded playthroughs of mission 1 + boss', () => {
   }
   assert.equal(pass, 20);
   console.log('20-run result: ' + pass + '/20');
+});
+
+test('the welcome line reads well with and without a name', () => {
+  assert.equal(STR.fr.tagline(''), 'Une quête. Des missions. Un boss. À toi.');
+  assert.equal(STR.en.tagline(''), 'One quest. Several missions. A boss. Your turn.');
+  assert.equal(STR.fr.tagline('Player'), 'Une quête. Des missions. Un boss. À toi, Player.');
+  assert.equal(STR.en.tagline('Player'), 'One quest. Several missions. A boss. Your turn, Player.');
+  for (const lang of ['fr', 'en']) assert.ok(STR[lang].champ, lang + ' has no word for a player without a name');
+});
+
+test('the page starts with an empty name field and the line that goes with it', () => {
+  const page = readFileSync(join(root, 'index.html'), 'utf8');
+  const field = page.match(/<input[^>]*id="pname"[^>]*>/)[0];
+  assert.equal(/\svalue=/.test(field), false, field);
+  assert.ok(field.includes(`placeholder="${STR.fr.namePh}"`), field);
+  assert.ok(page.includes(`<p id="tagline">${STR.fr.tagline('')}</p>`));
 });
