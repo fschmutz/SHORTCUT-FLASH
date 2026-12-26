@@ -13,11 +13,11 @@ const CACHE = text('sw.js').match(/^const CACHE = '([^']+)';$/m)[1];
 /** Runs one step of sw.js. `names` are the caches already on the origin. */
 async function runWorker(type, { names = [], event = {} } = {}) {
   const on = {};
-  const seen = { added: [], asked: [], names: new Set(names) };
+  const seen = { added: [], asked: [], skipped: 0, names: new Set(names) };
   vm.runInNewContext(text('sw.js'), {
     self: {
       addEventListener: (name, fn) => { on[name] = fn; },
-      skipWaiting() {},
+      skipWaiting() { seen.skipped++; },
       clients: { claim() {} },
       location: { origin: 'https://x.test' }
     },
@@ -37,6 +37,10 @@ async function runWorker(type, { names = [], event = {} } = {}) {
   await done;
   return seen;
 }
+
+test('a new build takes over at once', async () => {
+  assert.equal((await runWorker('install')).skipped, 1, 'the reload button waits for a build that takes over at once');
+});
 
 /** The requests the install step of sw.js would store. */
 const installRequests = async () => (await runWorker('install')).added;
