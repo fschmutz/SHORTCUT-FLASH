@@ -1,0 +1,53 @@
+{
+ "ts": "2026-12-26T11:45:43Z",
+ "skill": "sota-2030",
+ "session": "17a01ab0-ad24-4235-8309-b69ed9347447",
+ "reader": "author",
+ "verdict": "fixed",
+ "findings_open": 0,
+ "report": "Author's own check: guards proven red by injection, update from the live version proven red then green in Chrome with the live max-age, 10 plays (phone and desktop, French and English, empty and typed name, boss)",
+ "reason": "",
+ "fallback": false,
+ "repos": [
+  {
+   "repo": "SHORTCUT-FLASH",
+   "remote": "git@github.com:fschmutz/SHORTCUT-FLASH.git",
+   "from": "5ad4510582d2b2cf0387ee1a4e0bc0178f5bf64d",
+   "to": "cdb711b64ccb6686c93df8ced4f553e6800aa5c4",
+   "commits": [
+    {
+     "sha": "f7967f28017f08a812a15535cd6be0fdcb7f1a11",
+     "patch_id": "e8881285e543dd5e8babd50fdfd3f51990afa6da"
+    },
+    {
+     "sha": "3a41ab73fc0aad61bbc86086fe40c92b03036f5e",
+     "patch_id": "2c5ca1933f41dcc9038d61968dd298088092adbc"
+    },
+    {
+     "sha": "695a3beee982c6a1680954ba3dae704d90f1976f",
+     "patch_id": "da210699a00c2fc1484a323b8f9d6f1f4d14bcbb"
+    },
+    {
+     "sha": "109a964800d5775576047e487d6dadfcdd19d08b",
+     "patch_id": "b91e79add7105f545a8888a715dab72662469711"
+    },
+    {
+     "sha": "c3f3db585e563157b30dea44db09bbdc1e727d28",
+     "patch_id": "a42cbb3576317e04aa1f85449e2b479c838fddb0"
+    },
+    {
+     "sha": "e976a26a01fcc722aead6582db030a2a70c55048",
+     "patch_id": "bf215068082d7722903157847aa481d6ffa35082"
+    },
+    {
+     "sha": "4eef08f1f9a1f522ec25c54a53d9ee9c7a51bd32",
+     "patch_id": "e1e703b1b121c1ecdb66d627ad715f9c6a5ffcba"
+    },
+    {
+     "sha": "cdb711b64ccb6686c93df8ced4f553e6800aa5c4",
+     "patch_id": "b33db264233d9c7c54009b407bd361abe04e1a9e"
+    }
+   ]
+  }
+ ]
+}
